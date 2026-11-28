@@ -1,10 +1,9 @@
 package com.bruno.misgastos.services.google;
 
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
-
 import com.bruno.misgastos.enums.ErrorCode;
 import com.bruno.misgastos.exceptions.ApiException;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -20,7 +19,7 @@ public class GoogleAuthServiceImpl implements GoogleAuthService {
   private static final String PRINCIPAL_NOT_FOUND = "Principal not found";
 
   private static final String CANNOT_OBTAIN_EMAIL_ERROR_MSG_TEMPLATE =
-      "Cannot obtain email for principal %s from provider %s";
+    "Cannot obtain email for principal %s (provider: %s)";
 
   private final Map<String, String> emailToPrincipal = new ConcurrentHashMap<>();
 
@@ -29,6 +28,10 @@ public class GoogleAuthServiceImpl implements GoogleAuthService {
     OAuth2AuthenticationToken oauthToken = (OAuth2AuthenticationToken) authentication;
     OAuth2User user = oauthToken.getPrincipal();
 
+    /*
+     * Typically the "sub" claim from the JSON Web Token is used as the stable external identity instead of email, 
+     * since emails may change over time. However for Mis Gastos Backend, using the "email" claim is acceptable.
+     */
     String principalName = authentication.getName();
     String email = user.getAttribute("email");
 

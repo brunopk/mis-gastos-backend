@@ -34,6 +34,7 @@
       GOOGLE_TASKS_TASK_LIST_ID=xxx
       MIS_GASTOS_ADMIN_JWT_CLIENT_ID=admin
       MIS_GASTOS_ADMIN_JWT_CLIENT_SECRET=admin
+      MIS_GASTOS_SUCCESS_AUTH_URL=http://example.com
       ```
    
       > Replace each variable with the corresponding value, refer to the [Configuration](#configuration) section below.
@@ -73,6 +74,7 @@ Configuration is split across three property files: [`application.yaml`](src/mai
 | `GOOGLE_TASKS_TASK_LIST_ID`            | Used in [`RecurrentSpendTaskRunnerImpl.java`](src/main/java/com/bruno/misgastos/tasks/RecurrentSpendTaskRunnerImpl.java). It can be obtained from `http://localhost:8080/google/tasks/task-lists` (replace `localhost` with the corresponding hostname). |
 | `MIS_GASTOS_ADMIN_JWT_CLIENT_ID`       | Client ID for the *admin* user used by [scripts](/scripts). Uses the [Client Credentials flow](/doc/security.md#client-credentials-flow).                                                                                                                |
 | `MIS_GASTOS_ADMIN_JWT_CLIENT_SECRET`   | Client secret associated with `MIS_GASTOS_ADMIN_JWT_CLIENT_ID`. Uses the [Client Credentials flow](/doc/security.md#client-credentials-flow).                                                                                                            |
+| `MIS_GASTOS_SUCCESS_AUTH_URL`          | URL used to redirect users after a successful authentication, typically points to [Mis Gastos Web](https://github.com/brunopk/mis-gastos-web) (`http://localhost:5173/` is the default value for local environment)                                      |
 
 # Development
 
