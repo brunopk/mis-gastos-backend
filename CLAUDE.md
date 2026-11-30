@@ -33,7 +33,7 @@ Package root: `com.bruno.misgastos`. Request flow: `controllers` → `services` 
 - `dto`: API request/response records
   - `dto/rest/google/tasks`: DTOs for the Google Tasks REST API
 - `config`: Spring configuration (security, tasks, Firebase, web MVC)
-- `tasks`: scheduled task runners (`TaskRunner` + implementations)
+- `tasks`: Mis Gastos scheduled task runners (`TaskRunner` + implementations)
 - `rest/google`: raw REST client for Google Tasks
 - `exceptions`: `ApiException` and subclasses
 - `enums`: `ErrorCode`, `TaskType`
