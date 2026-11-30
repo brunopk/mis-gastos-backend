@@ -23,7 +23,7 @@ When a manual task is created the user has to be told, because a manual task nee
 ## Capabilities
 
 ### New Capabilities
-- `notification-management`: how the system tells the user about what happens in the app. It covers:
+- `notifications`: how the system tells the user about what happens in the app. It covers:
   - Generating events, starting with the creation of manual and automatic tasks
   - In-app notifications created from each event, which the user can list and mark as read
   - Collecting pending events periodically into digests, sent by email with a configurable frequency
