@@ -76,8 +76,6 @@ Configuration is split across three property files: [`application.yaml`](src/mai
 | `MIS_GASTOS_ADMIN_JWT_CLIENT_SECRET`   | Client secret associated with `MIS_GASTOS_ADMIN_JWT_CLIENT_ID`. Uses the [Client Credentials flow](/doc/security.md#client-credentials-flow).                                                                                                            |
 | `MIS_GASTOS_SUCCESS_AUTH_URL`          | URL used to redirect users after a successful authentication, typically points to [Mis Gastos Web](https://github.com/brunopk/mis-gastos-web) (`http://localhost:5173/` is the default value for local environment)                                      |
 
-# Development
-
 ### Requirements
 
 - [MariaDB](/doc/db.md)
@@ -112,6 +110,34 @@ For more development tips, follow `doc/development.md`.
 For **development**, the configuration file is [`application-local.yaml`](/src/main/resources/application-local.yaml).
 
 > For local development, `DB_JDBC_URL`, `DB_USER`, and `DB_PASS`, **must not** be defined, since these values are already specified in `application-local.yaml`.
+
+To use [OpenSpec](https://github.com/Fission-AI/OpenSpec/) install `@fission-ai/openspec@latest` globally with `npm` :
+
+```bash
+npm install -g @fission-ai/openspec@latest
+```
+
+To install the OpenSpec skills in `.claude` directory:
+
+```bash
+openspec init
+```
+
+To update OpenSpec skills :
+
+Update the `@fission-ai/openspec` module :
+
+```bash
+npm install -g @fission-ai/openspec@latest
+```
+
+And then refresh the generated skills :
+
+```bash
+openspec update
+```
+
+For more information about how to install OpenSpec refer to the [Quick Start](https://github.com/Fission-AI/openspec#quick-start) of the official documentation.
 
 ## Additional information
 

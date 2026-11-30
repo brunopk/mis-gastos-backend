@@ -4,6 +4,10 @@ CREATE DATABASE `misgastos`;
 
 USE `misgastos`;
 
+/**********************************************************************************************************************/
+/*                                     CATEGORY, SUBCATEGORY, GROUP AND ACCOUNT                                       */
+/**********************************************************************************************************************/
+
 CREATE TABLE `income_type` (
     `id` INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
 	`name` VARCHAR(256)
@@ -81,6 +85,9 @@ CREATE TABLE `income_type_account` (
         REFERENCES `account`(`id`)
 );
 
+/**********************************************************************************************************************/
+/*                                                      TASKS                                                         */
+/**********************************************************************************************************************/
 
 CREATE TABLE `task_config` (
 	`id` INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -139,6 +146,10 @@ CREATE TABLE `google_auth_token` (
     `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+/**********************************************************************************************************************/
+/*                                                     SPEND                                                          */
+/**********************************************************************************************************************/
+
 CREATE TABLE `spend` (
 	`id` BIGINT UNSIGNED AUTO_INCREMENT NOT NULL PRIMARY KEY,
 	`date` TIMESTAMP NOT NULL,
@@ -166,7 +177,11 @@ CREATE TABLE `spend` (
         FOREIGN KEY `spend`(`task_id`)
         REFERENCES `task`(`id`)
 );
- 
+
+/**********************************************************************************************************************/
+/*                                                     INCOME                                                         */
+/**********************************************************************************************************************/
+
 CREATE TABLE `income` (
 	`id` BIGINT UNSIGNED AUTO_INCREMENT NOT NULL PRIMARY KEY,
 	`date` TIMESTAMP NOT NULL,

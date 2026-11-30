@@ -34,11 +34,12 @@ Package root: `com.bruno.misgastos`. Request flow: `controllers` → `services` 
   - `dto/rest/google/tasks`: DTOs for the Google Tasks REST API
 - `config`: Spring configuration (security, tasks, Firebase, web MVC)
 - `tasks`: Mis Gastos scheduled task runners (`TaskRunner` + implementations)
-- `rest/google`: raw REST client for Google Tasks
+- `rest/`: raw REST clients (e.g. REST client for Google Tasks)
 - `exceptions`: `ApiException` and subclasses
-- `enums`: `ErrorCode`, `TaskType`
+- `enums`: e.g. `ErrorCode`, `TaskType`
 - `utils`: helpers (`DtoMapper`, `TaskDispatcher`, `EncryptionUtils`, `GoogleUtils`, `ThymeleafUtils`, `Constants`, `ErrorMessages`)
-- Root package: `Application`, `CustomExceptionHandler`, `OAuth2LoginSuccessHandler`
+
+Root package: `Application`, `CustomExceptionHandler`, `OAuth2LoginSuccessHandler`
 
 ### Security
 
