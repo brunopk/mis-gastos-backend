@@ -4,73 +4,113 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Commands
 
-Java 21 + Maven, Spring Boot. MariaDB is required (see `doc/db.md`).
+Java 21 + Maven, Spring Boot. MariaDB is required (see [`doc/db.md`](/doc/db.md)).
 
 - SQL:
-  - Schema: `sql/v2/create_db.sql`
+  - Schema: [`sql/v2/create_db.sql`](/sql/v2/create_db.sql)
   - Test data: `sql/v2/test_data_*.sql`
-  - `sql/v1` is legacy
+  - [`sql/v1`](/sql/v1) is legacy
 - Run locally: `SPRING_PROFILES_ACTIVE=local mvn spring-boot:run`
   - Do NOT define `DB_JDBC_URL`, `DB_USER` or `DB_PASS` locally
-  - `application-local.yaml` already sets them
+  - [`application-local.yaml`](/src/main/resources/application-local.yaml) already sets them
 - Build JAR: `mvn package`
-- Lint: `mvn checkstyle:check` (config in `checkstyle.xml`)
+- Lint: `mvn checkstyle:check` (config in [`checkstyle.xml`](/checkstyle.xml))
 - Tests:
   - All: `mvn test`
   - Single test: `mvn test -Dtest=ClassName#method`
-- Python import script: `scripts/import_spends_from_csv.py`
-  - Authenticates with the admin client-credentials JWT
 
-Configuration:
-
-- Files: `application.yaml`, `application-local.yaml`, `application-prod.yaml`
-- Required env vars (Google OAuth, Firebase, admin JWT, etc.) are listed in README.md
+Configuration (Spring profiles, required env vars): see [`README.md`](/README.md#configuration)
 
 ## Architecture
 
-Package root: `com.bruno.misgastos`.
+Package root: `com.bruno.misgastos`. Request flow: `controllers` → `services` → `respositories` → `entities`.
 
-- Layers: `controllers` → `services` → `respositories` → `entities`
-  - `services` are an interface plus an `*Impl`
-  - `respositories` (sic) are Spring Data JPA
-- `dto`: API payloads
-- `CustomExceptionHandler`: maps `ApiException` subclasses and `ErrorCode` to `ErrorDto`
+- `controllers`: REST endpoints (Spend, Incomes, Main, Autocomplete, Google, Task)
+- `services`: business logic, interface + `*Impl`
+  - `services/google`: Google Tasks, Gmail, Firebase push and auth-token handling
+- `respositories`: Spring Data JPA repositories, one per entity
+- `entities`: JPA entities mapped to the tables in [`sql/v2/create_db.sql`](/sql/v2/create_db.sql)
+- `dto`: API request/response records
+  - `dto/rest/google/tasks`: DTOs for the Google Tasks REST API
+- `config`: Spring configuration (security, tasks, Firebase, web MVC)
+- `tasks`: scheduled task runners (`TaskRunner` + implementations)
+- `rest/google`: raw REST client for Google Tasks
+- `exceptions`: `ApiException` and subclasses
+- `enums`: `ErrorCode`, `TaskType`
+- `utils`: helpers (`DtoMapper`, `TaskDispatcher`, `EncryptionUtils`, `GoogleUtils`, `ThymeleafUtils`, `Constants`, `ErrorMessages`)
+- Root package: `Application`, `CustomExceptionHandler`, `OAuth2LoginSuccessHandler`
 
-### Components
+### Security
 
-- **Security** (`config/SecurityConfig`, see `doc/security.md`): two OAuth2 flows
-  - Authorization Code with Google:
-    - Used by the web frontend
-    - Obtains Google API tokens on behalf of the user, stored in `GoogleAuthToken`
-    - Only `GOOGLE_AUTHORIZED_ACCOUNT` is allowed
-  - Client Credentials JWT:
-    - Endpoint `/oauth2/token` (Spring Authorization Server)
-    - Used for server-to-server calls and scripts
-- **Google integration**:
-  - `services/google/*`: Tasks, Gmail, Firebase push
-  - `rest/google/GoogleTasksApiRestClient`: raw REST client using `dto/rest/google/tasks` DTOs
-- **Scheduled tasks** (WIP, `TaskController` is in progress):
-  - `task_config` rows in the DB define the tasks
+- Config: `config/SecurityConfig`
+- Two OAuth2 flows, described in [`doc/security.md`](/doc/security.md):
+  - Authorization Code with Google: [`doc/security.md`](/doc/security.md#authorization-code-flow)
+  - Client Credentials JWT: [`doc/security.md`](/doc/security.md#client-credentials-flow)
+- Google tokens obtained on behalf of the user are stored in `GoogleAuthToken`
+
+### Google integration
+
+- `services/google/*`: Tasks, Gmail, Firebase push
+- `rest/google/GoogleTasksApiRestClient`: raw REST client using `dto/rest/google/tasks` DTOs
+
+### Scheduled tasks (WIP, `TaskController` is in progress)
+
+- Definition: `task_config` rows in the DB define the tasks
+- Scheduling:
   - The `TaskConfig` bean builds a `ThreadPoolTaskExecutor` and a `TaskScheduler`
   - `utils/TaskDispatcher.initializeTasks` schedules every configured task at startup
+  - Executor pool sizes come from `mis-gastos.scheduling.*` properties
+  - `taskScheduler` pool size is hardcoded to 1
+- Execution:
   - Each task type is a Spring `@Component` implementing `tasks/TaskRunner`
     - `validate(task)` runs first, then the transactional `execute(task)`
     - Resolved by bean name, e.g. `"RecurrentSpendTask"` → `RecurrentSpendTaskRunnerImpl`
   - Each execution is recorded as a `Task` entity
-  - Executor pool sizes come from `mis-gastos.scheduling.*` properties
-  - `taskScheduler` pool size is hardcoded to 1
-- **Domain**:
-  - Spends and incomes are categorized by account → category/subcategory/group/income type
-  - Many-to-many `*_account` tables scope which categories apply to which account
-  - `AutocompleteService` serves option lists for the frontend ([mis-gastos-web](https://github.com/brunopk/mis-gastos-web))
-- **Observability**:
-  - Flow: logstash JSON logging → Alloy → Loki → Grafana
-  - Docs: `doc/alloy.md`, `doc/loki.md`
-  - Dashboards: `grafana/`
 
-## Notes
+### Domain
 
-- README mentions OpenSpec skills
-  - `openspec init` installs them into `.claude`
-  - Not currently checked in
-- `doc/development.md` references `FcmService`, which has been renamed to `FirebaseService`
+- Spends and incomes are categorized by account → category/subcategory/group/income type
+- Many-to-many `*_account` tables scope which categories apply to which account
+
+
+## Code conventions
+
+### Services and repositories
+
+- Each service is an interface (`FooService`) plus an implementation (`FooServiceImpl`)
+- Repositories are Spring Data JPA interfaces named `*SpringDataRepository`, e.g. `SpendSpringDataRepository`
+
+### DTOs
+
+- Entities are never exposed by the API; each maps to a DTO (`dto` package, `*Dto` records):
+  - Attributes may differ. For example, `Spend` has `taskId` but `SpendDto` does not
+  - DTOs hold the validation annotations and the snake_case JSON names (`@JsonProperty("category_id")`)
+  - Mapping lives in `utils/DtoMapper` (e.g. `DtoMapper.mapSpendToSpendDTO`), called from the services
+- DTOs for an external REST API go in `dto/rest/<provider>/<api>/` (e.g. `dto/rest/google/tasks`), mirroring the client in `rest/<provider>/`
+
+### Error handling
+
+- Errors are reported by throwing `ApiException` (a `RuntimeException` with an `HttpStatus` and an `ErrorCode`). `CustomExceptionHandler` (`@ControllerAdvice`) turns every exception into an `ErrorDto`:
+  - Custom exceptions (`exceptions` package):
+    - `ApiException`: base class. Used directly for most errors, e.g. `ENCRYPTION_ERROR`, `INVALID_TASK_CONFIG`
+    - `ResourceNotFoundException(Class<?>)`: 404 with `RESOURCE_NOT_FOUND`
+    - `RestClientException(url, status, body)`: failed call to an external REST API. 500 with `REST_CLIENT_EXCEPTION`, and the client only sees a generic message
+  - Framework exceptions handled there as `BAD_REQUEST`:
+    - `MethodArgumentNotValidException` (bean validation)
+    - `HttpMessageNotReadableException`
+    - `MissingServletRequestParameterException`
+    - `NoResourceFoundException`
+  - Any other exception becomes a generic `INTERNAL_SERVER_ERROR`
+  - New error types go in the `ErrorCode` enum
+
+### Scheduled tasks
+
+- Each scheduled task type is a class implementing the `tasks/TaskRunner` interface, annotated as a Spring `@Component`:
+  - The bean name must match the `class_name` column of its `task_config` row
+  - Methods to implement:
+    - `validate(Task task)`: checks the task configuration and throws `ApiException` if it is invalid
+    - `execute(Task task)`: does the work, transactional
+
+### Markdown
+
+- Reference files and folders as a link whose text is the path in code format, e.g. [`doc/db.md`](/doc/db.md)
