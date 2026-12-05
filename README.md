@@ -37,8 +37,9 @@
       MIS_GASTOS_SUCCESS_AUTH_URL=http://example.com
       ```
    
-      > Replace each variable with the corresponding value, refer to the [Configuration](#configuration) section below.
-3. Create the `/etc/systemd/system/mis-gastos-backend.service` unit file for the Linux service : 
+      Replace each variable with the corresponding value, refer to the [Configuration](#configuration) section below.
+   
+4. Create the `/etc/systemd/system/mis-gastos-backend.service` unit file for the Linux service : 
       ```unit
       [Unit]
       Description=Mis Gastos Backend server
@@ -55,7 +56,7 @@
       WantedBy=multi-user.target
       ```
    
-      > Replace `mis-gastos-backend-0.0.1.jar` with the corresponding JAR.
+      Replace `mis-gastos-backend-0.0.1.jar` with the corresponding JAR.
 
 ## Configuration
 
