@@ -60,7 +60,6 @@
 
 ## Configuration
 
-
 Configuration is split across three property files: [`application.yaml`](src/main/resources/application.yaml), [`application-local.yaml`](src/main/resources/application-local.yaml), and [`application-prod.yaml`](src/main/resources/application-prod.yaml). The base configuration is defined in `application.yaml`, while environment-specific properties are overridden through Spring profiles: `application-local.yaml` and `application-prod.yaml` for **local** and **production** environments respectively. Some properties reference **environment variables** that must be defined before starting the application :
 
 | Variable                               | Description                                                                                                                                                                                                                                              |
@@ -112,38 +111,19 @@ For **development**, the configuration file is [`application-local.yaml`](/src/m
 
 > For local development, `DB_JDBC_URL`, `DB_USER`, and `DB_PASS`, **must not** be defined, since these values are already specified in `application-local.yaml`.
 
-To use [OpenSpec](https://github.com/Fission-AI/OpenSpec/) install `@fission-ai/openspec@latest` globally with `npm` :
+## Development
 
-```bash
-npm install -g @fission-ai/openspec@latest
-```
+### OpenSpec
 
-To install the OpenSpec skills in `.claude` directory:
+This project uses [OpenSpec](https://github.com/Fission-AI/OpenSpec/) for development, for more information refer to the [OpenSpec](/doc/development.md#openspec) section in [`/doc/development.md`](/doc/development.md).
 
-```bash
-openspec init
-```
-
-To update OpenSpec skills :
-
-Update the `@fission-ai/openspec` module :
-
-```bash
-npm install -g @fission-ai/openspec@latest
-```
-
-And then refresh the generated skills :
-
-```bash
-openspec update
-```
-
-For more information about how to install OpenSpec refer to the [Quick Start](https://github.com/Fission-AI/openspec#quick-start) of the official documentation.
+For a comprehensive development guide including architecture, commands, testing, and linting, see [`CLAUDE.md`](CLAUDE.md).
 
 ## Additional information
 
 - Refer to [`/doc/security.md`](/doc/security.md) for more information about the authentication flows used by Mis Gastos Backend.
 - Refer to [`/doc/tasks.md`](/doc/tasks.md) for more information about scheduled tasks.
+- Refer to [`/doc/development.md`](/doc/development.md) for more development related information (OpenSpec, properties, etc.)
 
 ## Links
 
@@ -152,3 +132,4 @@ For more information about how to install OpenSpec refer to the [Quick Start](ht
 - [Google Tasks Java Quickstart](https://developers.google.com/workspace/tasks/quickstart/java)
 - [Google API Client Libraries for Java](https://developers.google.com/api-client-library/java)
 - [What is Systemctl? An In-Depth Overview](https://www.liquidweb.com/blog/what-is-systemctl-an-in-depth-overview/)
+- [Fission-AI/OpenSpec/](https://github.com/Fission-AI/OpenSpec/)
