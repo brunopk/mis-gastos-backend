@@ -14,6 +14,8 @@ The system SHALL create one in-app notification for each event whose type has an
 - **WHEN** an event is emitted and its type has an `IMMEDIATE` in-app rule
 - **THEN** one unread notification is created for that event
 
+TODO: what if I want to support multiple channels (in app and diggest) each one with its rules??
+
 #### Scenario: Digest in-app rule
 - **WHEN** an event is emitted and its type has a `DIGEST` in-app rule
 - **THEN** no notification is created at emission time
