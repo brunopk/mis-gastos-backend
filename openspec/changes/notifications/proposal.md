@@ -2,37 +2,62 @@
 
 ## Why
 
-When a manual task is created the user has to be told, because a manual task needs their action (e.g. pay a bill and register the spend). Other events will need to reach the user in the future, and different events need different delivery. Some should be shown to the user immediately, such as an in-app notification for each pending expense. Others are better collected and sent later, grouped into a periodic email.
+When a manual task is created the user has to be told, because a manual task needs their action (e.g. pay a bill and register the spend). In a similar way, when an automatic task is created the user has to be told that the expense was correctly billed and automatically added in Mis Gastos (e.g. a task to check that Spotify was correctly billed).
+
+Other events will need to reach the user in the future, and different events need different delivery. Some should be shown to the user immediately, such as an in-app notification for each pending expense. Others are better collected and sent later, grouped into a periodic email.
 
 ## What Changes
 
-- Generate events when something relevant happens, starting with the creation of manual and automatic tasks.
-- The scheduled recurrent spend task emits a manual-task-created event each time it creates a manual task (an expense waiting to be paid). This replaces the pending TODO to notify the user.
-  - In-app: an in-app notification is created immediately for each event, so the user sees each pending expense right away.
-  - Email: the event is also included in the daily email digest, as a summary of the pending expenses.
-- The scheduled recurrent spend task also emits an event when it creates a spend automatically.
-  - In-app: an in-app notification is created immediately for each event, so the user can see what was registered for them.
-  - Email: the event is also included in the daily email digest, as a summary of the spends registered automatically.
-- Collect pending events periodically, through a scheduled job that gathers them into digests.
-- Send events to the user through pluggable channels, starting with in-app and email:
-  - In-app: a notification per event, created immediately.
-  - Email: a periodic digest that groups pending events, with a configurable frequency (daily, weekly, every 3 days). A digest is a single email that summarizes several events that have not been sent yet (e.g. "3 expenses waiting to be paid"), instead of one email per event. Each digest is recorded with its outcome (sent or failed).
-  - Each event type declares its channels and, for email, its digest frequency.
-- The user can list their in-app notifications and mark them as read.
+- Recurrent spend tasks emit an **event** for each spend they handle:
+  - `EXPENSE_WAITING_TO_BE_PAID`, from `MANUAL` tasks
+  - `EXPENSE_CREATED`, from `AUTOMATIC` tasks
+  - Other event types can be added later.
+- A **delivery rule** defines, for an event type and a channel, how the event is delivered:
+  - `IMMEDIATE`: delivered as soon as the event is emitted.
+  - `DIGEST`: grouped with other events and delivered on a schedule.
+- Channels are pluggable, starting with in-app and email.
+- Delivery rules are defined by the user, in the database, like `task_config`.
+  - There are no built-in rules, and no endpoint to change them.
+  - An event type with no rule for a channel is not delivered on that channel.
+    - A warning is logged.
+- A new doc, [`doc/tasks.md`](/doc/tasks.md), explains all the configuration:
+  - Tasks: `task_config`, task types (`MANUAL`, `AUTOMATIC`) and the events they emit.
+  - Delivery rules: modes, schedule format and examples.
+  - Properties: the digest recipient email.
+- An event can be delivered on several channels. On each channel it is delivered only once.
+- In-app notifications:
+  - An in-app notification is created for each event with an `IMMEDIATE` in-app rule.
+  - New endpoints to list in-app notifications and mark them as read.
+- Email digests:
+  - A scheduled job runs for each event type with a `DIGEST` email rule.
+  - It groups the events of that type not yet emailed into one email.
+  - A digest never mixes event types.
+  - If there are no events, no email is sent.
+  - The recipient is the email address set in the application properties.
+- Reading a notification does not remove its event from the digest.
+
+## Terms
+
+- **Event:** something the user should know about.
+- **Notification:** the in-app message for an event.
+- **Digest:** one email that groups the events of one type not yet emailed.
+- **Delivery rule:** how an event type is delivered on a channel: `IMMEDIATE` or `DIGEST` with a schedule.
 
 ## Capabilities
 
 ### New Capabilities
-- `notifications`: how the system tells the user about what happens in the app. It covers:
-  - Generating events, starting with the creation of manual and automatic tasks
-  - In-app notifications created from each event, which the user can list and mark as read
-  - Collecting pending events periodically into digests, sent by email with a configurable frequency
-  - Configuration of the digest frequency and each event type's channels, stored in the system and changed directly in the database for now
 
-  Channels are pluggable, so others can be added later.
+- `events`: event model, event types.
+- `delivery-rules`: rule per event type and channel, with its delivery mode and digest schedule.
+- `in-app-notifications`: a notification per event, plus list and mark-as-read.
+- `email-digest`: scheduled job per event type that groups its pending events and sends them by email.
+- `recurrent-spend-events`: recurrent spend tasks emit an event when they create a spend.
+  - `MANUAL` tasks emit `EXPENSE_WAITING_TO_BE_PAID`.
+  - `AUTOMATIC` tasks emit `EXPENSE_CREATED`.
 
 ### Modified Capabilities
-<!-- None: there are no existing specs under openspec/specs/. -->
+
+- None. No specs exist yet in `openspec/specs/`.
 
 ## Impact
 
