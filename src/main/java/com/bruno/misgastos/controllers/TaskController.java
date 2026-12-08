@@ -28,7 +28,8 @@ public class TaskController {
 
   @GetMapping
   public ResponseEntity<List<TaskDto>> getTasks() {
-    // TODO: CONTINUE create an endpoint to return tasks, task JSON should contain associated task config and spend (if there's an associated spend) information
+    // TODO: create an endpoint to return tasks, task JSON should contain associated task config and spend (if there's an associated spend) information
+    // TODO: CONTINUE with design and tasks for notifications OpenSpec changes
     return new ResponseEntity<>(new ArrayList<>(), HttpStatus.OK);
   }
 
