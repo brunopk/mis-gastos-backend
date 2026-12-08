@@ -115,3 +115,6 @@ Root package: `Application`, `CustomExceptionHandler`, `OAuth2LoginSuccessHandle
 ### Markdown
 
 - Reference files and folders as a link whose text is the path in code format, e.g. [`doc/db.md`](/doc/db.md)
+- Keep sentences short, one idea each
+  - Split long sentences into sub-bullets, e.g. one per rule, outcome or example
+  - Applies to docs and OpenSpec artifacts (`openspec/changes/*`)
