@@ -64,4 +64,11 @@ Other events will need to reach the user in the future, and different events nee
 - New concepts: events, in-app notifications and digests.
 - API: list in-app notifications and mark them as read.
 - Limitation: single user. Notifications have no recipient.
-- Non-goals: other channels (Firebase, SMS), other event types, endpoints to change the configuration, and resolving notifications when a task is completed.
+- Non-goals:
+  - Other channels (Firebase, SMS).
+  - Other event types.
+  - Endpoints to change the configuration.
+  - Resolving notifications when a task is completed.
+  - Reminders for events still unresolved, e.g. an expense still waiting to be paid.
+    - They need a way to complete a task, which does not exist yet.
+    - An event is emailed once, so an unpaid expense is not emailed again.
