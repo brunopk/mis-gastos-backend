@@ -29,7 +29,19 @@ public class TaskController {
   @GetMapping
   public ResponseEntity<List<TaskDto>> getTasks() {
     // TODO: create an endpoint to return tasks, task JSON should contain associated task config and spend (if there's an associated spend) information
+
     // TODO: CONTINUE with design and tasks for notifications OpenSpec changes
+
+    /*
+      * TODO: (new OpenSpec change) 3. A reminder is a new event
+  - A scheduled job finds MANUAL tasks still not completed after N days, for example 3.
+  - It emits a new event type, such as EXPENSE_PAYMENT_REMINDER.
+  - The delivery rules already decide its channel and frequency, so the model doesn't change.
+  - Each event is still emailed once, and the water-service event keeps its single email.
+  - It still needs the completion to be set, as in option 2.
+  - It adds an event type, a job and a setting for N, and maybe a limit on the number of reminders.
+  *
+  * */
     return new ResponseEntity<>(new ArrayList<>(), HttpStatus.OK);
   }
 
