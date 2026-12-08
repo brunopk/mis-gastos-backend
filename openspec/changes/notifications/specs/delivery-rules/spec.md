@@ -39,6 +39,10 @@ The system SHALL NOT deliver an event on a channel when its type has no rule for
 
 The system SHALL log a warning in that case.
 
+
+TODO: this spec should be generalized to any channel right ?
+
+
 #### Scenario: No rule for a channel
 - **WHEN** an event is emitted and its type has no rule for the in-app channel
 - **THEN** no in-app notification is created
