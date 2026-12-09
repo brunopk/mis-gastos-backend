@@ -39,14 +39,46 @@ The system SHALL NOT deliver an event on a channel when its type has no rule for
 
 The system SHALL log a warning in that case.
 
-
-TODO: this spec should be generalized to any channel right ?
-
-
 #### Scenario: No rule for a channel
-- **WHEN** an event is emitted and its type has no rule for the in-app channel
-- **THEN** no in-app notification is created
+- **WHEN** an event is emitted and its type has no rule for a channel
+- **THEN** the event is not delivered on that channel
 - **AND** a warning is logged
+
+### Requirement: Rule validation
+
+The system SHALL validate delivery rules at startup.
+
+The system SHALL validate delivery rules again before processing any event, on any channel.
+
+A rule SHALL be invalid if its channel does not support its mode.
+
+The in-app channel SHALL support only `IMMEDIATE`.
+
+A `DIGEST` rule without a schedule SHALL be invalid.
+
+The system SHALL log all invalid rules.
+
+If any rule is invalid, the system SHALL close the application.
+
+#### Scenario: Digest on in-app
+- **WHEN** a `DIGEST` in-app rule exists
+- **THEN** the error naming the rule is logged
+- **AND** the application closes
+
+#### Scenario: Valid rules
+- **WHEN** all rules are valid
+- **THEN** the application starts
+
+#### Scenario: Several invalid rules
+- **WHEN** several rules are invalid
+- **THEN** all of them are logged
+- **AND** the application closes
+
+#### Scenario: Rule becomes invalid at runtime
+- **WHEN** a rule is changed in the database to an invalid one
+- **AND** an event is about to be processed
+- **THEN** the invalid rule is logged
+- **AND** the application closes
 
 ### Requirement: Several channels per event
 

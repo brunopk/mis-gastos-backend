@@ -6,19 +6,13 @@ Defines in-app notifications: the message shown to the user inside the app for a
 
 ## ADDED Requirements
 
-### Requirement: Notification per event
+### Requirement: Immediate notification
 
 The system SHALL create one in-app notification for each event whose type has an `IMMEDIATE` in-app rule.
 
 #### Scenario: Immediate in-app rule
 - **WHEN** an event is emitted and its type has an `IMMEDIATE` in-app rule
 - **THEN** one unread notification is created for that event
-
-TODO: what if I want to support multiple channels for the same event (in app and diggest) each one with its rules?? DIGEST/INMEDIATE may not be a property of the event
-
-#### Scenario: Digest in-app rule
-- **WHEN** an event is emitted and its type has a `DIGEST` in-app rule
-- **THEN** no notification is created at emission time
 
 ### Requirement: List notifications
 
