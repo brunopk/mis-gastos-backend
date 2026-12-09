@@ -9,56 +9,20 @@
 - Java 21 JRE
 - Maven
 
-<br>
-
 > Maven and the JRE can be installed with [SdkMan!](https://sdkman.io/).
 >
 > The JRE can also be installed with the APT package manager.
 
 ## Installation
 
-1. Generate the JAR file with Maven :
+1. Generate the JAR file with Maven:
       ```bash
-      mvn package   
+      mvn package
       ```
-   
-      > By default, the JAR file is generated in the `target/` folder.
-2. Create the `/root/mis-gastos-backend.env` file for environment variables : 
-      ```dotenv
-      SPRING_PROFILES_ACTIVE=prod
-      DB_JDBC_URL=jdbc:mariadb://<HOSTNAME>:3306/<DATABASE>?serverTimezone=UTC
-      DB_USER=root
-      DB_PASS=root
-      GOOGLE_CLIENT_ID=123456-xxx.apps.googleusercontent.com
-      GOOGLE_CLIENT_SECRET=xxx
-      GOOGLE_AUTHORIZED_ACCOUNT=your_mail@gmail.com
-      GOOGLE_FIREBASE_SERVICE_ACCOUNT_JSON=/path/to/json
-      GOOGLE_TASKS_TASK_LIST_ID=xxx
-      MIS_GASTOS_ADMIN_JWT_CLIENT_ID=admin
-      MIS_GASTOS_ADMIN_JWT_CLIENT_SECRET=admin
-      MIS_GASTOS_SUCCESS_AUTH_URL=http://example.com
-      ```
-   
-      Replace each variable with the corresponding value, refer to [`/doc/configuration.md`](/doc/configuration.md).
-   
-3. Create the `/etc/systemd/system/mis-gastos-backend.service` unit file for the Linux service : 
-      ```unit
-      [Unit]
-      Description=Mis Gastos Backend server
-   
-      [Service]
-      Type=simple
-      ExecStart=java -jar /root/mis-gastos-backend-0.0.1.jar
-      User=root
-      Restart=on-failure
-      RestartSec=2
-      EnvironmentFile=/root/mis-gastos-backend.env
-   
-      [Install]
-      WantedBy=multi-user.target
-      ```
-   
-      Replace `mis-gastos-backend-0.0.1.jar` with the corresponding JAR.
+2. Create the `/root/mis-gastos-backend.env` file for environment variables. Refer to the [Environment file](/doc/configuration.md#environment-file) section in [`/doc/configuration.md`](/doc/configuration.md).
+3. Create the `systemd` unit file for the Linux service. Refer to [`/doc/linux.md`](/doc/linux.md).
+
+> By default, the JAR file is generated in the `target/` folder.
 
 ## Configuration
 
@@ -107,6 +71,7 @@ For a comprehensive development guide including architecture, commands, testing,
 ## Additional information
 
 - Refer to [`/doc/configuration.md`](/doc/configuration.md) for more information about property files and environment variables.
+- Refer to [`/doc/linux.md`](/doc/linux.md) for more information about Linux configuration, such as the `systemd` service unit file.
 - Refer to [`/doc/security.md`](/doc/security.md) for more information about the authentication flows used by Mis Gastos Backend.
 - Refer to [`/doc/tasks.md`](/doc/tasks.md) for more information about scheduled tasks.
 - Refer to [`/doc/development.md`](/doc/development.md) for more development related information (OpenSpec, properties, etc.)

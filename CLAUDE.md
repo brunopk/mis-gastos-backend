@@ -111,9 +111,35 @@ Root package: `Application`, `CustomExceptionHandler`, `OAuth2LoginSuccessHandle
     - `validate(Task task)`: checks the task configuration and throws `ApiException` if it is invalid
     - `execute(Task task)`: does the work, transactional
 
+### Maven
+
+Conventions in [`pom.xml`](/pom.xml):
+
+- Declare every dependency twice:
+  - In `dependencies`, without `<version>`
+  - In `dependencyManagement`, with the version
+  - Exception: test dependencies (e.g. `spring-boot-starter-test`) only go in `dependencies`
+- Group dependencies with a comment, in the same order in both blocks:
+  - `<!-- Spring -->`
+  - `<!-- Database -->`
+  - `<!-- Google -->`
+  - `<!-- Other -->`
+- Versions:
+  - Spring Boot starters use the `${spring-boot-starter.version}` property
+  - Spring Security artifacts use the `${spring-security.version}` property
+  - Any other dependency has its version inline in `dependencyManagement`
+- Checkstyle (`maven-checkstyle-plugin`) runs the `check` goal in the `verify` phase and fails on errors
+
 ### Markdown
 
 - Reference files and folders as a link whose text is the path in code format, e.g. [`doc/db.md`](/doc/db.md)
+- Reference a section of a file as `refer to the [Section name](/path/file.md#anchor) section in [`path/file.md`](/path/file.md)`
+  - Example: `Refer to the [Environment file](/doc/configuration.md#environment-file) section in [`/doc/configuration.md`](/doc/configuration.md).`
+  - Use the exact heading text as the link text
+  - Applies to all Markdown files
+- List every new file in `doc/` in the "Additional information" section of [`README.md`](/README.md)
+  - Format: `Refer to [`/doc/file.md`](/doc/file.md) for more information about <generic topic>`
+  - Keep the topic generic and give an example, e.g. `... about Linux configuration, such as the `systemd` service unit file`
 - Keep sentences short, one idea each
   - Split long sentences into sub-bullets, e.g. one per rule, outcome or example
   - Applies to docs and OpenSpec artifacts (`openspec/changes/*`)
