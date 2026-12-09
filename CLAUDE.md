@@ -19,7 +19,7 @@ Java 21 + Maven, Spring Boot. MariaDB is required (see [`doc/db.md`](/doc/db.md)
   - All: `mvn test`
   - Single test: `mvn test -Dtest=ClassName#method`
 
-Configuration (Spring profiles, required env vars): see [`README.md`](/README.md#configuration)
+Configuration (Spring profiles, required env vars): see [`doc/configuration.md`](/doc/configuration.md)
 
 ## Architecture
 
@@ -72,7 +72,6 @@ Root package: `Application`, `CustomExceptionHandler`, `OAuth2LoginSuccessHandle
 
 - Spends and incomes are categorized by account → category/subcategory/group/income type
 - Many-to-many `*_account` tables scope which categories apply to which account
-
 
 ## Code conventions
 

@@ -36,7 +36,7 @@ In order to use Google Tasks and Gmail APIs on behalf of the user (Oauth2 author
 
 <br>
 
-> **Save downloaded credentials (JSON file) in a secure place as it will be used later (refer to [Steps to run Mis Gastos Backend](/README.md#steps-to-run-mis-gastos-backend) and [Configurations](/README.md#configuration) sections within the [Steps to run Mis Gastos Backend](/README.md#running-mis-gastos-backend) section in [`README.md`](/README.md)).**
+> **Save downloaded credentials (JSON file) in a secure place as it will be used later (refer to [Steps to run Mis Gastos Backend](/README.md#steps-to-run-mis-gastos-backend) and [Configuration](/doc/configuration.md) sections within the [Steps to run Mis Gastos Backend](/README.md#running-mis-gastos-backend) section in [`README.md`](/README.md)).**
 
 # Push notifications with Firebase
 

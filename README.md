@@ -11,7 +11,9 @@
 
 <br>
 
-> Maven and the JRE can be installed with [SdkMan!](https://sdkman.io/). Also the APT package manager can be used to install the JRE.
+> Maven and the JRE can be installed with [SdkMan!](https://sdkman.io/).
+>
+> The JRE can also be installed with the APT package manager.
 
 ## Installation
 
@@ -37,9 +39,9 @@
       MIS_GASTOS_SUCCESS_AUTH_URL=http://example.com
       ```
    
-      Replace each variable with the corresponding value, refer to the [Configuration](#configuration) section below.
+      Replace each variable with the corresponding value, refer to [`/doc/configuration.md`](/doc/configuration.md).
    
-4. Create the `/etc/systemd/system/mis-gastos-backend.service` unit file for the Linux service : 
+3. Create the `/etc/systemd/system/mis-gastos-backend.service` unit file for the Linux service : 
       ```unit
       [Unit]
       Description=Mis Gastos Backend server
@@ -60,21 +62,11 @@
 
 ## Configuration
 
-Configuration is split across three property files: [`application.yaml`](src/main/resources/application.yaml), [`application-local.yaml`](src/main/resources/application-local.yaml), and [`application-prod.yaml`](src/main/resources/application-prod.yaml). The base configuration is defined in `application.yaml`, while environment-specific properties are overridden through Spring profiles: `application-local.yaml` and `application-prod.yaml` for **local** and **production** environments respectively. Some properties reference **environment variables** that must be defined before starting the application :
+Configuration is split across Spring property files, with environment variables required at startup.
 
-| Variable                               | Description                                                                                                                                                                                                                                              |
-|----------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `DB_JDBC_URL`                          | MariaDB JDBC URL. Must follow: `jdbc:mariadb://<HOSTNAME>:3306/<DATABASE>?serverTimezone=UTC`. For local development, this variable **must not** be defined because it is already configured in `application-local.yaml`.                                |
-| `DB_USER`                              | MariaDB username. Should use a **new dedicated** MariaDB user. Refer to [`/doc/db.md`](/doc/db.md). For local development, this variable **must not** be defined.                                                                                        |
-| `DB_PASS`                              | MariaDB password for `DB_USER`. For local development, this variable **must not** be defined.                                                                                                                                                            |
-| `GOOGLE_CLIENT_ID`                     | Google OAuth client ID used to access Google APIs (for example Google Tasks and Gmail) on behalf of the user. See [Google credentials configuration](/doc/google.md#google-credentials-configuration).                                                   |
-| `GOOGLE_CLIENT_SECRET`                 | Google OAuth client secret associated with `GOOGLE_CLIENT_ID`. See [Google credentials configuration](/doc/google.md#google-credentials-configuration).                                                                                                  |
-| `GOOGLE_AUTHORIZED_ACCOUNT`            | Google email account authorized to perform actions on Mis Gastos Backend.                                                                                                                                                                                |
-| `GOOGLE_FIREBASE_SERVICE_ACCOUNT_JSON` | Path to the Firebase service account JSON file used for push notifications. Refer to [Push notifications with Firebase](/doc/google.md#push-notifications-with-firebase).                                                                                |
-| `GOOGLE_TASKS_TASK_LIST_ID`            | Used in [`RecurrentSpendTaskRunnerImpl.java`](src/main/java/com/bruno/misgastos/tasks/RecurrentSpendTaskRunnerImpl.java). It can be obtained from `http://localhost:8080/google/tasks/task-lists` (replace `localhost` with the corresponding hostname). |
-| `MIS_GASTOS_ADMIN_JWT_CLIENT_ID`       | Client ID for the *admin* user used by [scripts](/scripts). Uses the [Client Credentials flow](/doc/security.md#client-credentials-flow).                                                                                                                |
-| `MIS_GASTOS_ADMIN_JWT_CLIENT_SECRET`   | Client secret associated with `MIS_GASTOS_ADMIN_JWT_CLIENT_ID`. Uses the [Client Credentials flow](/doc/security.md#client-credentials-flow).                                                                                                            |
-| `MIS_GASTOS_SUCCESS_AUTH_URL`          | URL used to redirect users after a successful authentication, typically points to [Mis Gastos Web](https://github.com/brunopk/mis-gastos-web) (`http://localhost:5173/` is the default value for local environment)                                      |
+Refer to [`/doc/configuration.md`](/doc/configuration.md) for the property files and the table of environment variables.
+
+## Development
 
 ### Requirements
 
@@ -82,12 +74,13 @@ Configuration is split across three property files: [`application.yaml`](src/mai
 - Java 21 JRE
 - Maven
 
-<br>
+### Configuration
 
-> Maven can be installed with [SdkMan!](https://sdkman.io/) and the JRE with SdkMan! or the APT package manager.
+For **development**, the configuration file is [`application-local.yaml`](/src/main/resources/application-local.yaml).
 
-### Steps to run Mis Gastos Backend
+> For local development, `DB_JDBC_URL`, `DB_USER`, and `DB_PASS`, **must not** be defined, since these values are already specified in `application-local.yaml`.
 
+### Running Mis Gastos Backend
 
 To start the server :
     
@@ -105,14 +98,6 @@ mvn checkstyle:check
 
 For more development tips, follow `doc/development.md`.
 
-### Configuration
-
-For **development**, the configuration file is [`application-local.yaml`](/src/main/resources/application-local.yaml).
-
-> For local development, `DB_JDBC_URL`, `DB_USER`, and `DB_PASS`, **must not** be defined, since these values are already specified in `application-local.yaml`.
-
-## Development
-
 ### OpenSpec
 
 This project uses [OpenSpec](https://github.com/Fission-AI/OpenSpec/) for development, for more information refer to the [OpenSpec](/doc/development.md#openspec) section in [`/doc/development.md`](/doc/development.md).
@@ -121,6 +106,7 @@ For a comprehensive development guide including architecture, commands, testing,
 
 ## Additional information
 
+- Refer to [`/doc/configuration.md`](/doc/configuration.md) for more information about property files and environment variables.
 - Refer to [`/doc/security.md`](/doc/security.md) for more information about the authentication flows used by Mis Gastos Backend.
 - Refer to [`/doc/tasks.md`](/doc/tasks.md) for more information about scheduled tasks.
 - Refer to [`/doc/development.md`](/doc/development.md) for more development related information (OpenSpec, properties, etc.)
