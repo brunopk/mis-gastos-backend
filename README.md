@@ -12,6 +12,12 @@ TEST (REMOVE THIS)
 yarn dev
 ```
 
+### Changing the log level
+
+The log level is set in `src/logging.ts`, where the Winston logger is created with `level: 'debug'`. To change it, edit that value and restart the application. For example, use `'info'` to show less detail, or keep `'debug'` while developing.
+
+The available levels, from most to least severe, are `error`, `warn`, `info`, `http`, `verbose`, `debug` and `silly`. Messages at the selected level and at more severe levels are shown.
+
 ## Links
 
 - [Express](https://expressjs.com).
