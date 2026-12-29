@@ -143,3 +143,17 @@ Conventions in [`pom.xml`](/pom.xml):
 - Keep sentences short, one idea each
   - Split long sentences into sub-bullets, e.g. one per rule, outcome or example
   - Applies to docs and OpenSpec artifacts (`openspec/changes/*`)
+
+## GitHub issues
+
+When updating an "In Progress" issue that tracks an OpenSpec change (not other issues), use this format:
+
+```markdown
+Title: OpenSpec <change-name> change
+
+OpenSpec change in `openspec/changes/<change-name>/` (branch `<branch>`).
+
+**Last change** (<YYYY-MM-DD>, commit <hash>): <what was done, briefly>.
+
+**Next:** <what to do> (`<command>`).
+```

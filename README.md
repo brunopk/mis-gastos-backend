@@ -66,6 +66,12 @@ For more development tips, follow `doc/development.md`.
 
 This project uses [OpenSpec](https://github.com/Fission-AI/OpenSpec/) for development, for more information refer to the [OpenSpec](/doc/development.md#openspec) section in [`/doc/development.md`](/doc/development.md).
 
+### MCP servers
+
+[`.mcp.json`](/.mcp.json) configures the MCP servers that Claude Code uses in this project.
+
+Some of them need settings of your own, such as access tokens. Refer to the [MCP servers](/doc/development.md#mcp-servers) section in [`/doc/development.md`](/doc/development.md).
+
 For a comprehensive development guide including architecture, commands, testing, and linting, see [`CLAUDE.md`](CLAUDE.md).
 
 ## Additional information

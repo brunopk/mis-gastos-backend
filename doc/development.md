@@ -34,6 +34,29 @@ openspec update
 
 See the [Workflow at a Glance](https://github.com/Fission-AI/OpenSpec/blob/main/docs/workflows.md#workflow-at-a-glance) section of OpenSpec's `workflows.md`. It shows which command to run in Claude Code at each stage of a change.
 
+## MCP servers
+
+[`.mcp.json`](/.mcp.json) configures the MCP servers used by Claude Code.
+
+- The file is shared, so it must not contain secrets
+- Set secrets as environment variables in your shell profile (e.g. `~/.zshrc`)
+- Then start `claude`, approve the servers and check them with `/mcp`
+
+### GitHub
+
+Gives access to issues.
+
+Create a [fine-grained personal access token](https://github.com/settings/personal-access-tokens/new):
+
+- Under **Repository access**, choose **Only select repositories** and select this repository
+- Under **Permissions**, add the **Issues** repository permission with **Read and write** access
+- Set an expiration date
+
+Then export it:
+
+```bash
+export GITHUB_MISGASTOS_MCP_ACCESS_TOKEN="<your token>"
+```
 
 ## Spring properties
 
