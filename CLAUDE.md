@@ -130,19 +130,25 @@ Conventions in [`pom.xml`](/pom.xml):
   - Any other dependency has its version inline in `dependencyManagement`
 - Checkstyle (`maven-checkstyle-plugin`) runs the `check` goal in the `verify` phase and fails on errors
 
-### Markdown
+### Documentation and other Markdown files
 
 - Reference files and folders as a link whose text is the path in code format, e.g. [`doc/db.md`](/doc/db.md)
-- Reference a section of a file as `refer to the [Section name](/path/file.md#anchor) section in [`path/file.md`](/path/file.md)`
-  - Example: `Refer to the [Environment file](/doc/configuration.md#environment-file) section in [`/doc/configuration.md`](/doc/configuration.md).`
-  - Use the exact heading text as the link text
-  - Applies to all Markdown files
 - List every new file in `doc/` in the "Additional information" section of [`README.md`](/README.md)
-  - Format: `Refer to [`/doc/file.md`](/doc/file.md) for more information about <generic topic>`
-  - Keep the topic generic and give an example, e.g. `... about Linux configuration, such as the `systemd` service unit file`
-- Keep sentences short, one idea each
-  - Split long sentences into sub-bullets, e.g. one per rule, outcome or example
-  - Applies to docs and OpenSpec artifacts (`openspec/changes/*`)
+  - Format: ``Refer to [`/doc/file.md`](/doc/file.md) for more information about <generic topic>``
+  - Keep the topic generic, e.g. `... about Linux configuration`
+  - List in alphabetical order by file name.
+- Use the terminology defined in [`doc/glossary.md`](/doc/glossary.md) in code, docs and specs.
+- In docs and OpenSpec artifacts, keep lines to 120 characters or fewer. Split a longer line into
+  sub-points when it lists several items or conditions; otherwise wrap it.
+- In any markdown file (docs, specs, OpenSpec `tasks.md`, `design.md`), do not refer to another part of the project in
+  plain text ("decision 4", "see Risks").
+  - Correct examples:
+    - `[decision 4](design.md#4-apply-a-config-in-two-steps-prepare_config-then-apply_prepared)`
+    - ``refer to the [Environment file](/doc/configuration.md#environment-file) section in [`/doc/configuration.md`](/doc/configuration.md)``
+  - Build the anchor from the heading: lowercase, spaces to hyphens, punctuation removed
+  (backticks, colons, commas, slashes; hyphens and underscores stay).
+  - Use the exact heading text as the link text, or a short label for it (e.g. `decision 4`)
+  - Applies to all Markdown files
 
 ## GitHub issues
 

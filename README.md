@@ -77,10 +77,11 @@ For a comprehensive development guide including architecture, commands, testing,
 ## Additional information
 
 - Refer to [`/doc/configuration.md`](/doc/configuration.md) for more information about property files and environment variables.
+- Refer to [`/doc/development.md`](/doc/development.md) for more development related information (OpenSpec, properties, etc.)
+- Refer to [`doc/glossary.md`](/doc/glossary.md) for project terminology.
 - Refer to [`/doc/linux.md`](/doc/linux.md) for more information about Linux configuration, such as the `systemd` service unit file.
 - Refer to [`/doc/security.md`](/doc/security.md) for more information about the authentication flows used by Mis Gastos Backend.
 - Refer to [`/doc/tasks.md`](/doc/tasks.md) for more information about scheduled tasks.
-- Refer to [`/doc/development.md`](/doc/development.md) for more development related information (OpenSpec, properties, etc.)
 
 ## Links
 
