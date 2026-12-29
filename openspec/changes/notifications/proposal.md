@@ -8,10 +8,13 @@ Other events will need to reach the user in the future, and different events nee
 
 ## What Changes
 
-- Recurrent spend tasks emit an **event** for each spend they handle:
-  - `EXPENSE_WAITING_TO_BE_PAID`, from `MANUAL` tasks
-  - `EXPENSE_CREATED`, from `AUTOMATIC` tasks
+- **Events** record what the user should know about, with these types:
+  - `EXPENSE_WAITING_TO_BE_PAID`
+  - `EXPENSE_CREATED`
   - Other event types can be added later.
+- This change adds the groundwork only: no task emits events yet.
+  - `EXPENSE_WAITING_TO_BE_PAID` from `MANUAL` tasks is left for [issue #46](https://github.com/brunopk/mis-gastos-backend/issues/46).
+  - `EXPENSE_CREATED` from `AUTOMATIC` tasks is left for [issue #47](https://github.com/brunopk/mis-gastos-backend/issues/47).
 - A **delivery rule** defines, for an event type and a channel, how the event is delivered:
   - `IMMEDIATE`: delivered as soon as the event is emitted.
   - `DIGEST`: grouped with other events and delivered on a schedule.
@@ -21,7 +24,7 @@ Other events will need to reach the user in the future, and different events nee
   - An event type with no rule for a channel is not delivered on that channel.
     - A warning is logged.
 - A new doc, [`doc/tasks.md`](/doc/tasks.md), explains all the configuration:
-  - Tasks: `task_config`, task types (`MANUAL`, `AUTOMATIC`) and the events they emit.
+  - Tasks: `task_config`, task types (`MANUAL`, `AUTOMATIC`).
   - Delivery rules: modes, schedule format and examples.
   - Properties: the digest recipient email.
 - An event can be delivered on several channels. On each channel it is delivered only once.
@@ -34,6 +37,7 @@ Other events will need to reach the user in the future, and different events nee
   - A digest never mixes event types.
   - If there are no events, no email is sent.
   - The recipient is the email address set in the application properties.
+  - Email is sent with the Gmail API, on behalf of the authorized Google account.
 - Reading a notification does not remove its event from the digest.
 
 ## Terms
@@ -51,9 +55,6 @@ Other events will need to reach the user in the future, and different events nee
 - `delivery-rules`: rule per event type and channel, with its delivery mode and digest schedule.
 - `in-app-notifications`: a notification per event, plus list and mark-as-read.
 - `email-digest`: scheduled job per event type that groups its pending events and sends them by email.
-- `recurrent-spend-events`: recurrent spend tasks emit an event when they create a spend.
-  - `MANUAL` tasks emit `EXPENSE_WAITING_TO_BE_PAID`.
-  - `AUTOMATIC` tasks emit `EXPENSE_CREATED`.
 
 ### Modified Capabilities
 
@@ -63,12 +64,12 @@ Other events will need to reach the user in the future, and different events nee
 
 - New concepts: events, in-app notifications and digests.
 - API: list in-app notifications and mark them as read.
+- Google login: a new permission to send email, and tokens stored in the database.
 - Limitation: single user. Notifications have no recipient.
 - Non-goals:
   - Other channels (Firebase, SMS).
   - Other event types.
+  - Emitting events from recurrent spend tasks.
   - Endpoints to change the configuration.
   - Resolving notifications when a task is completed.
   - Reminders for events still unresolved, e.g. an expense still waiting to be paid.
-    - They need a way to complete a task, which does not exist yet.
-    - An event is emailed once, so an unpaid expense is not emailed again.

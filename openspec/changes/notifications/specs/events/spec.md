@@ -21,7 +21,7 @@ The system SHALL support these event types:
 Each event SHALL record:
 - Its type.
 - When it was emitted.
-- The spend it refers to.
+- The spend it refers to, if there is one.
 
 #### Scenario: Event for a spend
 - **WHEN** an event is emitted for a spend
