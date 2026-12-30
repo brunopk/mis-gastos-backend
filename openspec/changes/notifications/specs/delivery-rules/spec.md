@@ -9,18 +9,21 @@ Defines delivery rules: how each event type is delivered on each channel. The us
 ### Requirement: Delivery rule per event type and channel
 
 A delivery rule SHALL define, for one event type and one channel, one of these delivery modes:
-- `IMMEDIATE`: the event is delivered as soon as it is emitted.
+- `IMMEDIATE`: the event is delivered within the poll interval after it is emitted.
 - `DIGEST`: the event is grouped with others and delivered on a schedule.
+
+The poll interval is the time the system waits between two checks for pending deliveries. It SHALL be set in the
+application properties, and SHALL be 10 seconds by default.
 
 A rule with the `DIGEST` mode SHALL have a schedule.
 
 #### Scenario: Immediate rule
 - **WHEN** an event is emitted and its type has an `IMMEDIATE` rule for a channel
-- **THEN** the event is delivered on that channel right away
+- **THEN** the event is delivered on that channel within the poll interval
 
 #### Scenario: Digest rule
 - **WHEN** an event is emitted and its type has a `DIGEST` rule for a channel
-- **THEN** the event is not delivered right away
+- **THEN** the event is not delivered immediately
 - **AND** it is delivered in the next digest on that channel
 
 ### Requirement: Channels
@@ -56,12 +59,19 @@ The in-app channel SHALL support only `IMMEDIATE`.
 
 A `DIGEST` rule without a schedule SHALL be invalid.
 
+An `IMMEDIATE` rule with a schedule SHALL be invalid.
+
 The system SHALL log all invalid rules.
 
 If any rule is invalid, the system SHALL close the application.
 
 #### Scenario: Digest on in-app
 - **WHEN** a `DIGEST` in-app rule exists
+- **THEN** the error naming the rule is logged
+- **AND** the application closes
+
+#### Scenario: Schedule on an immediate rule
+- **WHEN** an `IMMEDIATE` rule has a schedule
 - **THEN** the error naming the rule is logged
 - **AND** the application closes
 
@@ -90,6 +100,22 @@ On each channel, the system SHALL deliver the event only once.
 - **WHEN** an event type has an `IMMEDIATE` in-app rule and a `DIGEST` email rule
 - **THEN** the event creates an in-app notification
 - **AND** the event is included in one email digest
+
+### Requirement: Rule changes apply without a restart
+
+The system SHALL apply added, changed and removed delivery rules without a restart.
+
+#### Scenario: Digest schedule changed
+- **WHEN** the schedule of a `DIGEST` rule is changed in the database
+- **THEN** the next digests follow the new schedule without a restart
+
+#### Scenario: Digest rule removed
+- **WHEN** a `DIGEST` rule is removed from the database
+- **THEN** no more digests are sent for that rule
+
+#### Scenario: Rule added after an event
+- **WHEN** a rule is added after an event of its type was emitted
+- **THEN** that event is not delivered by the new rule
 
 ### Requirement: Rules are defined by the user
 
