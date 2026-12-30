@@ -18,7 +18,10 @@ Each digest SHALL contain only events of one type.
 
 ### Requirement: Pending events only
 
-A digest SHALL contain the events of its type that were not emailed before.
+A digest SHALL contain every event of its type that is waiting to be emailed. An event is waiting when both are
+true:
+- Its type had an email rule when the event was emitted.
+- No email with the event has been sent successfully yet.
 
 #### Scenario: Events pending
 - **WHEN** a digest schedule fires

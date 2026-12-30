@@ -31,9 +31,26 @@ Each event SHALL record:
 
 The system SHALL apply the delivery rules of the event type when an event is emitted.
 
+The system SHALL record a pending delivery for each channel that has a rule for the event type.
+
 #### Scenario: Event emitted
 - **WHEN** an event is emitted
 - **THEN** the system evaluates the delivery rule of its type for each channel
+- **AND** records a pending delivery for each channel that has one
+
+### Requirement: Pending deliveries are not lost
+
+The system SHALL keep a delivery as pending until it succeeds, also across restarts.
+
+The system SHALL retry a failed `IMMEDIATE` delivery.
+
+#### Scenario: Restart before delivery
+- **WHEN** the application stops after an event is emitted and before it is delivered
+- **THEN** the event is delivered after the application starts again
+
+#### Scenario: Immediate delivery fails once
+- **WHEN** an `IMMEDIATE` delivery fails and the cause is then fixed
+- **THEN** a later attempt delivers the event
 
 ### Requirement: Event emission does not break the emitter
 
